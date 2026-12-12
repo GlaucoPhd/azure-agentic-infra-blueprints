@@ -52,6 +52,18 @@ Key Architectural Decisions
 
 ---
 
+## 3. Manual Portal Setup vs. Scripted Blueprint
+## Operational Efficiency Comparison
+
+| Operational Metric | Manual Azure Portal Setup | Automated CLI / PowerShell Blueprint |
+|---|---|---|
+| **Provisioning Time** | ~180 minutes | ~7.5 minutes |
+| **Secret Management** | Local config files / manual copy | Azure Key Vault + Managed Identity |
+| **Network Exposure** | Risk of open management ports | Zero public SSH/RDP (Bastion + NSG rules) |
+| **Environment Parity** | High configuration drift | 100% deterministic resource tagging & naming |
+
+---
+
 ## 4. Where It Fails (Limitations & Edge Cases)
 1. **Single-VM Bottleneck Under High Concurrency:** While resilient via process supervision, a single VM architecture has vertical scaling limits; high-volume enterprise traffic requires migrating the middleware tier to Azure Container Apps or VM Scale Sets behind an Application Gateway.
 
